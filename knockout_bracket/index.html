@@ -4,70 +4,100 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Two-Leg Chess Bracket Dashboard</title>
+    <link rel="stylesheet" href="../home_page/common.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="topbar">
+    <div class="topbar-left">
+        <a href="../index.html" class="topbar-link">← Hub</a>
+        <span class="topbar-title">🏆 Knockout Bracket</span>
+    </div>
+    <div class="topbar-right">
+        <button class="topbar-btn" id="theme-toggle" onclick="toggleTheme()">🌙 Dark Mode</button>
+        <button class="topbar-btn danger" onclick="clearSavedData()">🗑 Reset</button>
+    </div>
+</div>
 
-    <header>
-        <h1>🏆 Two-Leg Chess Bracket Dashboard</h1>
-    </header>
-
-    <div class="container">
-        <!-- PHASE 1: INITIAL SETUP VIEW -->
-        <div id="setup-container">
-            <h2 class="panel-title" style="margin-bottom: 15px; border-bottom: none;">Tournament Setup</h2>
-            
-            <div class="input-group">
-                <label for="player-names">Enter Player Names (One per line):</label>
-                <textarea id="player-names" placeholder="Magnus Carlsen&#10;Hikaru Nakamura&#10;Fabiano Caruana&#10;Ding Liren"></textarea>
-            </div>
-
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
-                <!-- Main Match Time Control -->
-                <div class="input-group">
-                    <label for="time-control">Main Time Control:</label>
-                    <select id="time-control" style="width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 4px; font-size: 1rem; background-color: #fff; cursor: pointer;">
-                        <option value="3 min">3 minutes (Blitz)</option>
-                        <option value="5 min" selected>5 minutes (Blitz)</option>
-                        <option value="10 min">10 minutes (Rapid)</option>
-                        <option value="15 min">15 minutes (Rapid)</option>
-                    </select>
-                </div>
-
-                <!-- Armageddon Time Control Select -->
-                <div class="input-group">
-                    <label for="armageddon-time">Armageddon Tiebreaker:</label>
-                    <select id="armageddon-time" style="width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 4px; font-size: 1rem; background-color: #fff; cursor: pointer;">
-                        <option value="5 min each" selected>5 min each</option>
-                        <option value="3 min each">3 min each</option>
-                    </select>
-                </div>
-            </div>
-
-            <button type="button" onclick="startTournament()" style="width: 100%; margin-top: 10px;">Generate Bracket Tree</button>
-        </div>
-
-        <!-- PHASE 2: ACTIVE TOURNAMENT DASHBOARD -->
-        <div id="tournament-dashboard" class="dashboard-panel hidden">
-            <div class="panel-title" style="display: flex; justify-content: space-between; align-items: center;">
-                <span>Live Competition Tree</span>
-                <span style="font-size: 0.9rem; font-weight: normal; color: #666;">Double Leg (White & Black) + Armageddon</span>
-            </div>
-
-            <!-- Scrolling wrapper for multi-column tree rendering -->
-            <div class="bracket-tree-wrapper" id="bracket-tree-wrapper">
-                <div id="bracket-tree-container">
-                    <!-- Dynamic column structures inject here via JS -->
-                </div>
-            </div>
-
-            <!-- Contextual multi-stage completion panel -->
-            <div id="next-round-action" class="hidden" style="margin-top: 25px; padding-top: 20px; border-top: 2px dashed var(--border-color); text-align: right;">
-                <button id="advance-btn" onclick="advanceToNextRound()">Advance Winners to Next Round Column</button>
-            </div>
+<div class="container">
+    <div id="resume-banner" class="resume-banner hidden">
+        <span>💾 A saved Knockout tournament was found.</span>
+        <div style="display:flex; gap:8px;">
+            <button class="btn btn-sm" onclick="resumeTournament()">Resume Saved</button>
+            <button class="btn btn-sm btn-secondary" onclick="clearSavedData(false)">Discard</button>
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <div id="setup-container" class="setup-card">
+        <h2 class="panel-title" style="border-bottom:none; margin-bottom:10px;">Tournament Setup</h2>
+
+        <div class="input-group">
+            <div class="label-row">
+                <label for="player-names">Enter Player Names (One per line):</label>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="loadSamplePlayers()">Load Sample Players</button>
+            </div>
+            <textarea id="player-names" placeholder="Magnus Carlsen
+Hikaru Nakamura
+Fabiano Caruana
+Ding Liren"></textarea>
+        </div>
+
+        <div class="form-grid-2">
+            <div class="input-group">
+                <label for="time-control">Main Time Control:</label>
+                <select id="time-control">
+                    <option value="3 min">3 minutes (Blitz)</option>
+                    <option value="5 min" selected>5 minutes (Blitz)</option>
+                    <option value="10 min">10 minutes (Rapid)</option>
+                    <option value="15 min">15 minutes (Rapid)</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label for="armageddon-time">Armageddon Tiebreaker:</label>
+                <select id="armageddon-time">
+                    <option value="5 min each" selected>5 min each</option>
+                    <option value="3 min each">3 min each</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-grid-2">
+            <div class="input-group">
+                <label for="seeding-mode">Bracket Entry Order:</label>
+                <select id="seeding-mode">
+                    <option value="shuffle" selected>Shuffle Randomly</option>
+                    <option value="seed">Keep Seeded Order</option>
+                </select>
+            </div>
+            <div class="input-group" style="display:flex; align-items:center; padding-top:22px;">
+                <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:600;">
+                    <input type="checkbox" id="third-place-toggle" checked style="width:16px; height:16px;">
+                    Include 3rd-Place Match
+                </label>
+            </div>
+        </div>
+
+        <button type="button" class="btn" onclick="startTournament()" style="width:100%; margin-top:8px;">Generate Bracket Tree</button>
+    </div>
+
+    <div id="tournament-dashboard" class="dashboard-panel hidden">
+        <div class="panel-title">
+            <span>Live Competition Tree</span>
+            <span class="gold-badge" id="meta-badge">Double Leg + Armageddon</span>
+        </div>
+
+        <div class="bracket-tree-wrapper" id="bracket-tree-wrapper">
+            <div id="bracket-tree-container"></div>
+        </div>
+
+        <div id="champion-container"></div>
+
+        <div id="next-round-action" class="hidden" style="margin-top:20px; padding-top:16px; border-top:2px dashed var(--border-color); text-align:right;">
+            <button class="btn" id="advance-btn" onclick="advanceToNextRound()">Advance Winners to Next Round</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>

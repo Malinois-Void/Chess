@@ -4,39 +4,49 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chess Tournament Hub</title>
+    <link rel="stylesheet" href="home_page/common.css">
     <link rel="stylesheet" href="home_page/style.css">
 </head>
 <body>
-
-    <div class="hub-container">
-        <header class="hub-header">
-            <h1>👑 Chess Tournament Director Hub</h1>
-            <p>Select a format style to generate and manage your competition pairings.</p>
-        </header>
-
-        <main class="hub-grid">
-            <a href="knockout_bracket/index.html" class="hub-card">
-                <div class="card-icon">🌿</div>
-                <h2>Knockout Bracket</h2>
-                <p>Classic single-elimination tree layout. Lose a two-leg match, and you are out. Features custom blitz/rapid time controls.</p>
-                <span class="card-btn">Launch Bracket →</span>
-            </a>
-
-            <a href="round_robbin/index.html" class="hub-card">
-                <div class="card-icon">🔄</div>
-                <h2>Round Robin</h2>
-                <p>Every player matches up against every other competitor exactly once. Ideal for leagues and definitive group play rankings.</p>
-                <span class="card-btn">Launch League →</span>
-            </a>
-
-            <a href="swiss_system/index.html" class="hub-card">
-                <div class="card-icon">⚙️</div>
-                <h2>Swiss System</h2>
-                <p>Infinite loop format where nobody gets eliminated. Players with similar scores continuously cross paths round after round.</p>
-                <span class="card-btn">Launch Swiss Engine →</span>
-            </a>
-        </main>
+<div class="topbar">
+    <div class="topbar-left">
+        <span class="topbar-title">♔ Chess Tournament Director Hub</span>
     </div>
+    <div class="topbar-right">
+        <button type="button" class="topbar-btn" id="theme-toggle">🌙 Dark Mode</button>
+    </div>
+</div>
 
+<div class="hub-container">
+    <header class="hub-header">
+        <h1>👑 Select a Tournament Format</h1>
+        <p>Generate, manage, and auto-save your competition pairings locally in your browser.</p>
+    </header>
+
+    <main class="hub-grid">
+        <a href="knockout_bracket/index.html" class="hub-card">
+            <div class="card-icon">🌿</div>
+            <h2>Knockout Bracket</h2>
+            <p>Single-elimination double-leg tree with Armageddon tiebreakers, multi-round bye handling, and optional 3rd-place match.</p>
+            <span class="card-btn">Launch Bracket →</span>
+        </a>
+
+        <a href="round_robin/index.html" class="hub-card">
+            <div class="card-icon">🔄</div>
+            <h2>Round Robin</h2>
+            <p>Single or double round-robin league with live cross-table, head-to-head tiebreakers, and custom Win/Draw/Loss scoring.</p>
+            <span class="card-btn">Launch League →</span>
+        </a>
+
+        <a href="swiss_system/index.html" class="hub-card">
+            <div class="card-icon">⚙️</div>
+            <h2>Swiss System</h2>
+            <p>Continuous or round-capped Swiss engine with Buchholz tiebreakers, undo last round, and custom scoring.</p>
+            <span class="card-btn">Launch Swiss Engine →</span>
+        </a>
+    </main>
+</div>
+
+<script src="home_page/script.js"></script>
 </body>
 </html>
