@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Continuous Swiss System Chess Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🏆 Continuous Swiss System Chess Manager</h1>
+    </header>
+
+    <div class="container">
+        <!-- PHASE 1: INITIAL SETUP VIEW -->
+        <div id="setup-container">
+            <h2 class="panel-title" style="margin-bottom: 15px; border-bottom: none;">Tournament Setup</h2>
+            
+            <div class="input-group">
+                <label for="player-names">Enter Player Names (One per line):</label>
+                <textarea id="player-names" placeholder="Magnus Carlsen&#10;Hikaru Nakamura&#10;Fabiano Caruana&#10;Ding Liren&#10;Ian Nepomniachtchi&#10;Alireza Firouzja"></textarea>
+            </div>
+
+            <!-- Main Match Time Control Options -->
+            <div class="input-group">
+                <label for="time-control">Main Time Control:</label>
+                <select id="time-control" style="width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 4px; font-size: 1rem; background-color: #fff; cursor: pointer;">
+                    <option value="3 min">3 minutes (Blitz)</option>
+                    <option value="5 min" selected>5 minutes (Blitz)</option>
+                    <option value="10 min">10 minutes (Rapid)</option>
+                    <option value="15 min">15 minutes (Rapid)</option>
+                </select>
+            </div>
+
+            <button type="button" onclick="startTournament()" style="width: 100%; margin-top: 10px;">Start Infinite Swiss Run</button>
+        </div>
+
+        <!-- PHASE 2: ACTIVE TOURNAMENT DASHBOARD -->
+        <div id="tournament-dashboard" class="dashboard-panel hidden">
+            
+            <!-- Dynamic Standings Widget -->
+            <div style="margin-bottom: 30px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 5px;">
+                    <h3 style="font-size: 1.2rem; font-weight: 600; color: #222;">Current Leaderboard</h3>
+                    <button id="manual-stop-btn" onclick="finalizeTournament()" style="background-color: #d32f2f; padding: 6px 14px; font-size: 0.85rem;">Stop & Crown Winner</button>
+                </div>
+                <div style="overflow-x: auto;">
+                    <table id="standings-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+                        <thead>
+                            <tr style="background: #e0e0e0; color: #333;">
+                                <th style="padding: 10px; border: 1px solid var(--border-color); width: 60px;">Rank</th>
+                                <th style="padding: 10px; border: 1px solid var(--border-color);">Player</th>
+                                <th style="padding: 10px; border: 1px solid var(--border-color); width: 120px;">Score</th>
+                                <th style="padding: 10px; border: 1px solid var(--border-color);">Encounter Logs</th>
+                            </tr>
+                        </thead>
+                        <tbody id="standings-body">
+                            <!-- Injected via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel-title" style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
+                <span id="current-round-title">Round 1 Pairings</span>
+                <span style="font-size: 0.9rem; font-weight: normal; color: #666;">Double Leg Pairings</span>
+            </div>
+
+            <!-- Swiss Round View Container -->
+            <div class="bracket-tree-wrapper">
+                <div id="swiss-pairings-container" class="round-column" style="width: 100%; border: none; background: transparent; padding: 0; gap: 15px;">
+                    <!-- Live Round Matches will render here -->
+                </div>
+            </div>
+
+            <!-- Round navigation triggers -->
+            <div id="next-round-action" class="hidden" style="margin-top: 25px; padding-top: 20px; border-top: 2px dashed var(--border-color); text-align: right;">
+                <button id="advance-btn" onclick="generateNextSwissRound()">Advance and Pair Next Round</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+:root {
+    --primary-color: #2e7d32;
+    --primary-hover: #1b5e20;
+    --bg-color: #f1f3f4;
+    --card-bg: #ffffff;
+    --text-color: #333333;
+    --border-color: #dcdcdc;
+    --header-dark: #424242;
+    --tiebreaker-color: #ef6c00;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    padding-bottom: 40px;
+}
+
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+#setup-container {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+textarea {
+    width: 100%;
+    height: 150px;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    resize: vertical;
+    font-size: 1rem;
+}
+
+button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+button:hover {
+    background-color: var(--primary-hover);
+}
+
+.dashboard-panel {
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.panel-title {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border-color);
+    color: #222;
+}
+
+/* Bracket Horizontal Tree Layout Styling */
+.bracket-tree-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    padding: 15px 0;
+}
+
+#bracket-tree-container {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    min-width: max-content;
+}
+
+.round-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 280px;
+    background: #fafafa;
+    border: 1px dashed #ccc;
+    padding: 15px;
+    border-radius: 6px;
+    justify-content: center;
+}
+
+.round-column-header {
+    font-weight: bold;
+    text-align: center;
+    font-size: 1rem;
+    background: #e0e0e0;
+    padding: 8px;
+    border-radius: 4px;
+    color: #444;
+    margin-bottom: 10px;
+}
+
+.future-round {
+    opacity: 0.55;
+    background: #fdfdfd;
+}
+
+/* Individual Match Box */
+.matchup-box {
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+}
+
+.matchup-box.completed {
+    border-color: #81c784;
+    background: #e8f5e9;
+}
+
+.disabled-box select {
+    pointer-events: none;
+    background: #f0f0f0;
+}
+
+.matchup-header {
+    background-color: var(--header-dark);
+    color: white;
+    padding: 6px 12px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+.leg-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.85rem;
+}
+
+.leg-label {
+    background: #eef0f1;
+    font-size: 0.7rem;
+    padding: 1px 4px;
+    border-radius: 2px;
+    font-weight: bold;
+    color: #555;
+    margin-right: 6px;
+}
+
+.player-white { text-align: right; padding-right: 8px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+.player-black { text-align: left; padding-left: 8px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+.won-player { color: #2e7d32; font-weight: bold; }
+
+.score-selector {
+    padding: 2px 4px;
+    border-radius: 3px;
+    border: 1px solid var(--border-color);
+    background-color: #fafafa;
+    font-weight: bold;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.tiebreaker-row {
+    background-color: #fff3e0;
+    padding: 8px;
+    display: flex;
+    justify-content: center;
+    border-top: 1px dashed var(--tiebreaker-color);
+}
+
+.bye-card {
+    border: 1px solid #90caf9;
+    background-color: #e3f2fd;
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #0d47a1;
+}
+
+.bye-badge {
+    background-color: #1e88e5;
+    color: white;
+    padding: 2px 6px;
+    font-size: 0.7rem;
+    border-radius: 3px;
+    font-weight: bold;
+}
+
+.hidden { display: none !important; }
